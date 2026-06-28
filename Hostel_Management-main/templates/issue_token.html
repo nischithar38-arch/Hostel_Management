@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue Meal Token</title>
+<style>
+* { 
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box; 
+}
+
+body { 
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; 
+    background:#f0f4f8; 
+}
+
+.navbar { 
+    background:linear-gradient(135deg,#1E90FF,#00BFFF); 
+    padding:15px 20px;
+    display:flex; 
+    flex-wrap:wrap; 
+    justify-content:center; 
+    box-shadow:0 4px 10px rgba(0,0,0,0.1); 
+}
+
+.navbar a { 
+    color:#fff; 
+    margin:5px 10px; 
+    text-decoration:none; 
+    font-weight:bold; 
+    padding:8px 14px; 
+    border-radius:8px; 
+    transition:all 0.3s; 
+}
+
+.navbar a:hover { 
+    background:#fff; 
+    color:#1E90FF; 
+}
+
+.container { 
+    max-width:550px; 
+    margin:50px auto; 
+    padding:0 20px; 
+}
+
+h2 { 
+    color:#1E90FF; 
+    text-align:center; 
+    margin-bottom:30px; 
+    font-size:1.8rem; 
+}
+
+.form-card { 
+    background:#fff; 
+    padding:35px 30px; 
+    border-radius:20px; 
+    box-shadow:0 10px 30px rgba(0,0,0,0.1); 
+}
+
+.form-group { 
+    margin-bottom:20px; 
+}
+
+label { 
+    display:block; 
+    margin-bottom:6px; 
+    font-weight:600; 
+    color:#555; 
+    font-size:0.9rem; 
+}
+
+select, input[type="date"] {
+    width:100%; 
+    padding:10px 12px; 
+    border:1px solid #cdd8e3;
+    border-radius:10px; 
+    font-size:0.95rem; 
+    background:#f8fbff; 
+    transition:border 0.2s;
+}
+
+select:focus, input:focus { 
+    border-color:#1E90FF; 
+    outline:none; 
+    background:#fff; 
+}
+
+.submit-btn { 
+    width:100%; 
+    background:linear-gradient(135deg,#1E90FF,#00BFFF);
+    color:#fff; border:none; 
+    padding:13px; 
+    border-radius:10px;
+    font-size:1rem; 
+    font-weight:bold; 
+    cursor:pointer; 
+    transition:all 0.3s; 
+    margin-top:5px; 
+}
+
+.submit-btn:hover { 
+    transform:translateY(-2px); 
+    box-shadow:0 8px 20px rgba(30,144,255,0.35); 
+}
+
+.info-box { 
+    background:#e8f4ff; 
+    border-left:4px solid #1E90FF; 
+    padding:12px 15px;
+    border-radius:0 10px 10px 0; 
+    margin-bottom:20px; 
+    font-size:0.88rem; 
+    color:#555; 
+}
+
+</style>
+</head>
+<body>
+<div class="navbar">
+    <a href="/dashboard/">Dashboard</a>
+    <a href="/meal/timetable/">Meal Timetable</a>
+    <a href="/meal/issue-token/">Issue Token</a>
+    <a href="/meal/view-tokens/">View Tokens</a>
+</div>
+<div class="container">
+    <h2>Issue Meal Token</h2>
+    <div class="form-card">
+        <div class="info-box">A unique token number is auto-generated for each meal slot.</div>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label>Student</label>
+                <select name="student" required>
+                    <option value="">-- Select Student --</option>
+                    {% for student in students %}
+                    <option value="{{ student.id }}">{{ student.name }} ({{ student.room }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Meal Type</label>
+                <select name="meal_type" required>
+                    <option value="">-- Select Meal --</option>
+                    <option value="Breakfast">Breakfast</option>
+                    <option value="Lunch">Lunch</option>
+                    <option value="Dinner">Dinner</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" name="date" value="{{ today }}" required>
+            </div>
+            <button class="submit-btn" type="submit">Issue Token</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

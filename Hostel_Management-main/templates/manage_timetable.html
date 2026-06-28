@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meal Timetable</title>
+<style>
+* { 
+    margin:0; 
+    padding:0; 
+    box-sizing:border-box; 
+}
+
+body { 
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; 
+    background:#f0f4f8; 
+    color:#333; 
+}
+.navbar { 
+    background:linear-gradient(135deg,#1E90FF,#00BFFF); 
+    padding:15px 20px;
+    display:flex; 
+    flex-wrap:wrap; 
+    justify-content:center; 
+    box-shadow:0 4px 10px rgba(0,0,0,0.1); 
+}
+.navbar a { 
+    color:#fff; 
+    margin:5px 10px; 
+    text-decoration:none; 
+    font-weight:bold; 
+    padding:8px 14px; 
+    border-radius:8px; 
+    transition:all 0.3s; 
+}
+.navbar a:hover { 
+    background:#fff; 
+    color:#1E90FF; 
+}
+.container { 
+    max-width:1150px; 
+    margin:30px auto; 
+    padding:0 20px; 
+}
+h2 { 
+    color:#1E90FF; 
+    margin-bottom:20px; 
+    text-align:center; 
+    font-size:1.8rem; 
+}
+
+.card { 
+    background:#fff; 
+    border-radius:15px; 
+    box-shadow:0 8px 25px rgba(0,0,0,0.1); 
+    overflow:hidden; 
+}
+table { 
+    width:100%; 
+    border-collapse:collapse; 
+}
+
+thead { 
+    background:linear-gradient(135deg,#1E90FF,#00BFFF); 
+    color:#fff; 
+}
+
+th { 
+    padding:13px 8px; 
+    font-size:0.9rem; 
+    text-align:center; 
+}
+td { 
+    padding:9px 7px; 
+    border-bottom:1px solid #e8edf3; 
+    vertical-align:middle; 
+    text-align:center; 
+}
+
+tr:last-child td { 
+    border-bottom:none; 
+}
+
+tr:nth-child(even) { 
+    background:#f7faff; 
+}
+
+.day-label { 
+    font-weight:bold; 
+    color:#1E90FF; 
+}
+
+input[type="text"] { 
+    width:100%; 
+    padding:7px 9px; 
+    border:1px solid #cdd8e3; 
+    border-radius:8px; 
+    font-size:0.83rem; 
+    background:#f8fbff; 
+}
+
+input[type="time"] { 
+    padding:7px 6px; 
+    border:1px solid #cdd8e3; 
+    border-radius:8px; 
+    font-size:0.83rem; 
+    background:#f8fbff; 
+}
+
+input:focus { 
+    border-color:#1E90FF; 
+    outline:none; 
+    background:#fff; 
+}
+
+.save-btn { 
+    display:block; 
+    margin:25px auto 40px; 
+    background:linear-gradient(135deg,#1E90FF,#00BFFF);
+    color:#fff; 
+    border:none; 
+    padding:12px 40px; 
+    border-radius:10px; 
+    font-size:1rem; 
+    font-weight:bold; 
+    cursor:pointer; 
+    transition:all 0.3s; 
+}
+
+.save-btn:hover { 
+    transform:translateY(-2px); 
+    box-shadow:0 8px 20px rgba(30,144,255,0.35); 
+}
+</style>
+</head>
+<body>
+<div class="navbar">
+    <a href="/admin-dashboard/">Dashboard</a>
+    <a href="/meal/timetable/">Meal Timetable</a>
+    <a href="/meal/issue-token/">Issue Token</a>
+    <a href="/meal/view-tokens/">View Tokens</a>
+</div>
+<div class="container">
+    <h2>Weekly Meal Timetable</h2>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Breakfast Menu</th>
+                    <th>Time</th>
+                    <th>Lunch Menu</th>
+                    <th>Time</th>
+                    <th>Dinner Menu</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for day, row in timetable_rows %}
+                <tr>
+                    <td class="day-label">{{ day }}</td>
+                    <td><input type="text" name="breakfast_{{ day }}" value="{% if row %}{{ row.breakfast }}{% endif %}" placeholder="e.g. Idli, Sambar"></td>
+                    <td><input type="time" name="breakfast_time_{{ day }}" value="{% if row %}{{ row.breakfast_time|time:'H:i' }}{% else %}07:30{% endif %}"></td>
+                    <td><input type="text" name="lunch_{{ day }}" value="{% if row %}{{ row.lunch }}{% endif %}" placeholder="e.g. Rice, Dal"></td>
+                    <td><input type="time" name="lunch_time_{{ day }}" value="{% if row %}{{ row.lunch_time|time:'H:i' }}{% else %}12:30{% endif %}"></td>
+                    <td><input type="text" name="dinner_{{ day }}" value="{% if row %}{{ row.dinner }}{% endif %}" placeholder="e.g. Chapati, Curry"></td>
+                    <td><input type="time" name="dinner_time_{{ day }}" value="{% if row %}{{ row.dinner_time|time:'H:i' }}{% else %}19:30{% endif %}"></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        <button class="save-btn" type="submit">Save Timetable</button>
+    </form>
+</div>
+</body>
+</html>
